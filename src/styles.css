@@ -1,0 +1,227 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chat-user: var(--chat-user);
+  --color-chat-user-foreground: var(--chat-user-foreground);
+  --color-elevated: var(--elevated);
+  --color-success: var(--success);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --shadow-composer: 0 18px 60px -22px oklch(0 0 0 / 75%), 0 0 0 1px var(--border);
+  --shadow-glow: 0 0 32px oklch(0.68 0.16 250 / 16%);
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-voice-ring: voice-ring 1.8s ease-out infinite;
+  --animate-page-in: page-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  --background: oklch(0.17 0.026 265);
+  --foreground: oklch(0.94 0.006 250);
+  --card: oklch(0.205 0.03 265);
+  --card-foreground: oklch(0.94 0.006 250);
+  --popover: oklch(0.225 0.032 265);
+  --popover-foreground: oklch(0.94 0.006 250);
+  --primary: oklch(0.74 0.135 245);
+  --primary-foreground: oklch(0.17 0.04 255);
+  --secondary: oklch(0.25 0.034 265);
+  --secondary-foreground: oklch(0.92 0.008 250);
+  --muted: oklch(0.24 0.03 265);
+  --muted-foreground: oklch(0.69 0.028 258);
+  --accent: oklch(0.3 0.045 252);
+  --accent-foreground: oklch(0.91 0.045 245);
+  --destructive: oklch(0.65 0.19 25);
+  --destructive-foreground: oklch(0.97 0.01 25);
+  --border: oklch(0.34 0.036 265 / 72%);
+  --input: oklch(0.36 0.036 265);
+  --ring: oklch(0.74 0.135 245 / 65%);
+  --sidebar: oklch(0.135 0.026 268);
+  --sidebar-foreground: oklch(0.87 0.008 250);
+  --sidebar-primary: oklch(0.74 0.135 245);
+  --sidebar-primary-foreground: oklch(0.17 0.04 255);
+  --sidebar-accent: oklch(0.23 0.034 265);
+  --sidebar-accent-foreground: oklch(0.96 0.008 250);
+  --sidebar-border: oklch(0.3 0.034 265 / 65%);
+  --sidebar-ring: oklch(0.74 0.135 245 / 65%);
+  --chat-user: oklch(0.31 0.06 260);
+  --chat-user-foreground: oklch(0.96 0.006 250);
+  --elevated: oklch(0.225 0.032 265);
+  --success: oklch(0.75 0.14 155);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background: var(--background);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 28%, transparent);
+    color: var(--foreground);
+  }
+
+  button,
+  a,
+  textarea,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: color-mix(in oklab, var(--sidebar) 92%, transparent);
+    backdrop-filter: blur(20px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--foreground) 9%, transparent) 0.7px,
+      transparent 0.7px
+    );
+    background-size: 20px 20px;
+  }
+}
+
+/* Composer: a soft brand glow while typing. */
+.composer-shell [data-slot="input-group"]:focus-within {
+  border-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+  box-shadow:
+    0 18px 60px -22px oklch(0 0 0 / 75%),
+    0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
+    0 0 36px -8px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/* Subtle ambient light behind the workspace. */
+.ambient-glow {
+  background-image: radial-gradient(
+    60rem 28rem at 50% -12rem,
+    color-mix(in oklab, var(--primary) 7%, transparent),
+    transparent 70%
+  );
+}
+
+@keyframes voice-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
